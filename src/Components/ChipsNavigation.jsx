@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import ChipsNavigationSkeleton from "../SkeletonUI/ChipsNavigationSkeleton.jsx";
+import ChipsNavigationSkeleton from "../SkeletonUI/ChipsNavigationSkeleton";
+import { Link } from "react-router-dom";
 
 const ChipsNavigation = () => {
-  let [categoryData, setCategoryData] = useState([]);
-  let [loading, setLoading] = useState(true);
+  const [categoryData, setCategoryData] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   async function getData() {
     try {
@@ -11,8 +12,8 @@ const ChipsNavigation = () => {
       let apidata = await fetch(getApi());
       let data = await apidata.json();
       setCategoryData(data);
-    } catch (error) {
-      console.log(error);
+    } catch (err) {
+      console.log(err);
     } finally {
       setLoading(false);
     }
@@ -28,12 +29,16 @@ const ChipsNavigation = () => {
 
   return (
     <div className="w-full bg-white py-4 ">
-      <div className="flex gap-3 overflow-x-auto px-4 whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex gap-3 overflow-x-auto px-4 whitespace-nowrap hide-scrollbar">
         {categoryData.map(function (catgroyObj) {
           return (
-            <p key = {catgroyObj.slug} className="shrink-0  cursor-pointer rounded-full border border-gray-200 bg-gray-50 px-5 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-900 hover:text-white">
+            <Link
+            key = {catgroyObj.slug}
+              to={`/category/${catgroyObj.slug}`}
+              className="shrink-0  cursor-pointer rounded-full border border-gray-200 bg-gray-50 px-5 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-900 hover:text-white"
+            >
               {catgroyObj.name}
-            </p>
+            </Link>
           );
         })}
       </div>

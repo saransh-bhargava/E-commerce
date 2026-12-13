@@ -62,7 +62,7 @@ const Carousel = () => {
   }, []);
 
   return (
-    <div className="w-screen h-[50vh] relative">
+    <div className="w-screen h-[50vh] relative ">
       <img className="h-full w-full" src={imagesArray[index]} alt="" />
       <div
         onClick={handleLeftButton}
