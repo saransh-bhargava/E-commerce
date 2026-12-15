@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import SearchBar from "./SearchBar";
 
 const Navbar = () => {
+  const [isLightTheme, setIsLightTheme] = useState(true)
   return (
     <nav className="sticky top-0 z-40 border-b border-gray-100 bg-white shadow-sm">
       <div className=" flex  items-center justify-between gap-5 px-4 py-4 ">

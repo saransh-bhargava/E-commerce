@@ -5,6 +5,7 @@ import Wishlist from "./Screens/Wishlist";
 import Category from "./Screens/Category";
 import Pdp from "./Screens/Pdp.jsx";
 import { Routes, Route } from "react-router-dom";
+import {useContext} from 'react'
 import Theme from "./ThemeContext/Theme.jsx";
 
 const App = () => {
