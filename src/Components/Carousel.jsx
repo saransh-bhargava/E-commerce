@@ -1,15 +1,18 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef,useContext } from "react";
 import Image1 from "../Assets/Image1.webp";
 import Image2 from "../Assets/Image2.webp";
 import Image3 from "../Assets/Image3.webp";
 import Image4 from "../Assets/Image4.webp";
 import ChevronLeft from "../Icons/ChevronLeft";
 import ChevronRight from "../Icons/ChevronRight";
+import {ThemeContext} from "../ThemeContext/Theme"
+
 
 let imagesArray = [Image1, Image2, Image3, Image4];
 
 const Carousel = () => {
   const [index, setIndex] = useState(0);
+  const {isLightTheme} = useContext(ThemeContext)
 
   const timerId = useRef(null);
 
@@ -62,17 +65,17 @@ const Carousel = () => {
   }, []);
 
   return (
-    <div className="w-screen h-[50vh] relative ">
-      <img className="h-full w-full" src={imagesArray[index]} alt="" />
+    <div className="w-screen h-[50vh] relative overflow-hidden">
+      <img className="block h-full w-full object-cove" src={imagesArray[index]} alt="" />
       <div
         onClick={handleLeftButton}
-        className="absolute top-[50%] bg-white p-2 rounded-md"
+        className=  {`absolute top-[50%] ${isLightTheme() ? "bg-white" : "bg-black"} p-2 rounded-md`}
       >
         <ChevronLeft />
       </div>
       <div
         onClick={handleRightButton}
-        className="absolute top-[50%] right-0 bg-white p-2 rounded-md"
+        className= {`absolute top-[50%] right-0 ${isLightTheme() ? "bg-white" : "bg-black"} p-2 rounded-md`}
       >
         <ChevronRight />
       </div>

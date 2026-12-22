@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from "react";
 import ChipsNavigationSkeleton from "../SkeletonUI/ChipsNavigationSkeleton";
 import { Link } from "react-router-dom";
+import {ThemeContext} from "../ThemeContext/Theme"
+
 
 const ChipsNavigation = () => {
   const [categoryData, setCategoryData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const {isLightTheme} = useState(ThemeContext);
 
   async function getData() {
     try {
