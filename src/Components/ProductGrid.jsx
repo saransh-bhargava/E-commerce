@@ -1,10 +1,14 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import ProductCard from "./ProductCard";
 import ProductGridSkeleton from "../SkeletonUI/ProductGridSkeleton";
+import { ThemeContext } from "../ThemeContext/Theme";
+
+
 
 const ProductGrid = ({ slug }) => {
   const [productData, setProductData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { isLightTheme } = useContext(ThemeContext);
 
   async function getData() {
     try {

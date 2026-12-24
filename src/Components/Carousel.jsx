@@ -1,18 +1,23 @@
-import React, { useState, useEffect, useRef,useContext } from "react";
+import React, { useState, useEffect, useRef, useContext } from "react";
 import Image1 from "../Assets/Image1.webp";
 import Image2 from "../Assets/Image2.webp";
 import Image3 from "../Assets/Image3.webp";
 import Image4 from "../Assets/Image4.webp";
 import ChevronLeft from "../Icons/ChevronLeft";
 import ChevronRight from "../Icons/ChevronRight";
-import {ThemeContext} from "../ThemeContext/Theme"
+import { ThemeContext } from "../ThemeContext/Theme";
+import {Link} from "react-router-dom"
 
-
-let imagesArray = [Image1, Image2, Image3, Image4];
+let imagesArray = [
+  { uri: Image1, slug: "groceries" },
+  { uri: Image2, slug: "beauty" },
+  { uri: Image3, slug: "mens-shirts" },
+  { uri: Image4, slug: "smartphones" },
+];
 
 const Carousel = () => {
   const [index, setIndex] = useState(0);
-  const {isLightTheme} = useContext(ThemeContext)
+  const { isLightTheme } = useContext(ThemeContext);
 
   const timerId = useRef(null);
 
@@ -66,16 +71,22 @@ const Carousel = () => {
 
   return (
     <div className="w-screen h-[50vh] relative overflow-hidden">
-      <img className="block h-full w-full object-cove" src={imagesArray[index]} alt="" />
+      <Link  to={`/category/${imagesArray[index].slug}`}>
+        <img
+          className="block h-full w-full object-cove"
+          src={imagesArray[index].uri}
+          alt=""
+        />
+      </Link>
       <div
         onClick={handleLeftButton}
-        className=  {`absolute top-[50%] ${isLightTheme() ? "bg-white" : "bg-black"} p-2 rounded-md`}
+        className={`absolute top-[50%] ${isLightTheme() ? "bg-white" : "bg-black"} p-2 rounded-md`}
       >
         <ChevronLeft />
       </div>
       <div
         onClick={handleRightButton}
-        className= {`absolute top-[50%] right-0 ${isLightTheme() ? "bg-white" : "bg-black"} p-2 rounded-md`}
+        className={`absolute top-[50%] right-0 ${isLightTheme() ? "bg-white" : "bg-black"} p-2 rounded-md`}
       >
         <ChevronRight />
       </div>
@@ -83,17 +94,17 @@ const Carousel = () => {
         style={{ backgroundColor: "rgba(0,0,0,0.3)" }}
         className="absolute bottom-[5%] right-[50%] p-1 rounded-xl flex "
       >
-        {imagesArray.map(function (image, idx) {
+        {imagesArray.map(function (imageObj, idx) {
           const notSelected =
             "h-3 w-3 border-[0.5px] border-white m-1 rounded-2xl";
           const selected =
             "h-3 w-3 border-[0.5px]  border-white m-1 rounded-2xl bg-white";
           return (
             <div
-            key = {idx}
-             onClick={() => {
+              key={imageObj.uri}
+              onClick={() => {
                 handleIndicatorButton(idx);
-              } }
+              }}
               className={index == idx ? selected : notSelected}
             ></div>
           );
