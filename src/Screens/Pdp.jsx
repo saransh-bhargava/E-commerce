@@ -194,8 +194,8 @@ const Pdp = () => {
                   <button
                     onClick={() => {
                       isProductInCart
-                        ? dispatch(removeFromCart())
-                        : dispatch(addToCart());
+                        ? dispatch(removeFromCart(productData.id))
+                        : dispatch(addToCart(productData));
                     }}
                     className="flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 py-4 text-sm font-semibold text-white transition hover:bg-indigo-600"
                   >
