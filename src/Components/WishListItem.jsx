@@ -1,14 +1,14 @@
 import React from "react";
 import useWishlist from "../Hooks/useWishlist";
 
-const WishListItem = ({ cartData }) => {
-  let { data, quantity } = cartData;
-  let { handleCart } = useCart(data);
+const WishListItem = ({ wishlistData }) => {
+  let { data } = wishlistData;
+  let { handleWishList } = useWishlist(data);
   let { title } = data;
   return (
     <div className="border-2 border-amber-400">
       <h1>{title}</h1>
-      <button onClick={handleCart}>Remove</button>
+      <button onClick={handleWishList}>Remove</button>
     </div>
   );
 };

@@ -12,7 +12,6 @@ export const wishlistSlice = createSlice({
             let wishlistData = action.payload;
             state.wishlist[wishlistData.id] = {
                 data: wishlistData,
-                quantity: 1,
             }
         }),
         removeFromWishList: ((state, action) => {

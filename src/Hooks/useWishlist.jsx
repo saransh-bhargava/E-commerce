@@ -1,14 +1,9 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-import {
-  addToWishList,
-  removeFromWishList,
-  increaseWishListQuantity,
-  decreaseWishListQuantity,
-} from "../Store/WishListSlice";
+import { addToWishList, removeFromWishList } from "../Store/WishListSlice";
 
 const useWishlist = (productData) => {
-  const wishListData = useSelector((store) => store.wishList.wishList);
+  const wishListData = useSelector((store) => store.wishlist.wishlist);
   const dispatch = useDispatch();
   const isProductInWishList = wishListData[productData?.id] ? true : false;
 
@@ -21,9 +16,7 @@ const useWishlist = (productData) => {
     }
   }
 
-  
-
-  return { isProductInWishList, handleWishList};
+  return { isProductInWishList, handleWishList };
 };
 
 export default useWishlist;

@@ -25,6 +25,10 @@ const ProductCard = ({ data }) => {
 
         {/* Wishlist Button */}
         <button
+          onClick={(event) => {
+            event.stopPropagation();
+            handleWishList();
+          }}
           type="button"
           aria-label="Add to wishlist"
           className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-gray-600 shadow-sm transition-all duration-200 hover:bg-red-50 hover:text-red-500"
