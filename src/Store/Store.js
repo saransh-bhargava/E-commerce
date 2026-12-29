@@ -1,8 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit'
 import productReducer from './ProductSlice.js'
+import wishlistReducer from './WishList.js'
  
 export const store = configureStore({
   reducer: {
-    product : productReducer
+    product : productReducer,
+    wishlist : wishlistReducer,
   }
 })

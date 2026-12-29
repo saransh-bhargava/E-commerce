@@ -8,10 +8,9 @@ import { ThemeContext } from "../ThemeContext/Theme";
 const Navbar = () => {
   const { isLightTheme, toggleTheme } = useContext(ThemeContext);
 
-
   return (
     <nav
-      className={`sticky top-0 z-40 border-b  ${isLightTheme() ? "bg-white border-gray-100" : "bg-black border-gray-900"} shadow-sm`}
+      className={`sticky top-0 z-40 border-b  ${isLightTheme() ? "bg-white border-gray-500" : "bg-black border-gray-900"} shadow-sm`}
     >
       <div className=" flex  items-center justify-between gap-5 px-4 py-4 ">
         {/* Logo */}

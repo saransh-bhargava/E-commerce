@@ -1,38 +1,42 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 let initialState = {
-    cart: {},
+  cart: {},
 };
 
+// {id : {data : {} , qunatity : 2 }, id : {data : {} , qunatity : 2 }}
+
 export const productSlice = createSlice({
-    name: "product",
-    initialState,
-    reducers: {
-        addToCart: (state, action) => {
-            let productData = action.payload;
-            state.cart[productData.id] = {
-                data: productData,
-                quantity: 1
-            }
-        },
-        removeFromCart: (state, action) => {
-            let id = action.payload;
-            delete state.cart[id];
-        },
-        decreaseQuantity: (state, action) => {
-            let id = action.payload;
-            if (state.cart[id].quantity == 1) {
-                delete state.cart[id];
-            }
-            state.cart[id].quantity =- 1;
-        },
-        increaseQuantity: (state, action) => {
-            let id = action.payload;
-            state.cart[id].quantity =+ 1;
-        },
-    }
+  name: "product",
+  initialState,
+  reducers: {
+    addToCart: (state, action) => {
+      let productData = action.payload;
+      state.cart[productData.id] = {
+        data: productData,
+        quantity: 1,
+      };
+    },
+    removeFromCart: (state, action) => {
+      let id = action.payload;
+      delete state.cart[id];
+    },
+    increaseQuantity: (state, action) => {
+      let id = action.payload;
+      state.cart[id].quantity++;
+    },
+    decreseQuantity: (state, action) => {
+      let id = action.payload;
+      if (state.cart[id].quantity > 1) {
+        state.cart[id].quantity--;
+      } else {
+        delete state.cart[id];
+      }
+    },
+  },
 });
 
-export const { addToCart, removeFromCart, decreaseQuantity, increaseQuantity } = productSlice.actions;
+export const { addToCart, removeFromCart, decreseQuantity, increaseQuantity } =
+  productSlice.actions;
 
 export default productSlice.reducer;

@@ -3,8 +3,6 @@ import ProductCard from "./ProductCard";
 import ProductGridSkeleton from "../SkeletonUI/ProductGridSkeleton";
 import { ThemeContext } from "../ThemeContext/Theme";
 
-
-
 const ProductGrid = ({ slug }) => {
   const [productData, setProductData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -32,7 +30,9 @@ const ProductGrid = ({ slug }) => {
   }
 
   return (
-    <section className="min-h-screen bg-white px-10 py-10 ">
+    <section
+      className={`min-h-screen ${isLightTheme() ? "bg-white" : "bg-gray-800"}  px-10 py-10 `}
+    >
       <div className="mx-auto px-4">
         {/* Heading */}
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
