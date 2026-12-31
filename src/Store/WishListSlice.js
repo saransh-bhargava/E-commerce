@@ -18,7 +18,6 @@ export const wishlistSlice = createSlice({
             let id = action.payload
             delete state.wishlist[id];
         }),
-
     }
 }
 );

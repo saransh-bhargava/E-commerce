@@ -26,7 +26,7 @@ export const productSlice = createSlice({
       let id = action.payload;
       state.cart[id].quantity++;
     },
-    decreseQuantity: (state, action) => {
+    decreaseQuantity: (state, action) => {
       let id = action.payload;
       if (state.cart[id].quantity > 1) {
         state.cart[id].quantity--;
@@ -34,10 +34,19 @@ export const productSlice = createSlice({
         delete state.cart[id];
       }
     },
+    addToWishlist: ((state, action) => {
+      let productData = action.payload;
+      state.wishlist[productData.id] =
+        productData
+    }),
+    removeFromWishlist: ((state, action) => {
+      let id = action.payload
+      delete state.wishlist[id];
+    }),
   },
 });
 
-export const { addToCart, removeFromCart, decreseQuantity, increaseQuantity } =
+export const { addToCart, removeFromCart, decreaseQuantity, increaseQuantity, addToWishlist, removeFromWishlist } =
   productSlice.actions;
 
 export default productSlice.reducer;

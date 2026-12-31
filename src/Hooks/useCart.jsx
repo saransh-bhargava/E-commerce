@@ -4,7 +4,7 @@ import {
   addToCart,
   removeFromCart,
   increaseQuantity,
-  decreseQuantity,
+  decreaseQuantity,
 } from "../Store/ProductSlice";
 
 const useCart = (productData) => {
@@ -13,7 +13,7 @@ const useCart = (productData) => {
   const isProductInCart = cartData[productData?.id] ? true : false;
 
   function handleCart() {
-    console.log("is called ");
+
     if (isProductInCart) {
       dispatch(removeFromCart(productData?.id));
     } else {
@@ -26,7 +26,7 @@ const useCart = (productData) => {
   }
 
   function decQuantity() {
-    dispatch(decreseQuantity(productData?.id));
+    dispatch(decreaseQuantity(productData?.id));
   }
 
   return { isProductInCart, handleCart, incQuantity, decQuantity };

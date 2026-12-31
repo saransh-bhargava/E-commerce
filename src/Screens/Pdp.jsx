@@ -6,13 +6,21 @@ import Cart from "../Icons/Cart";
 import Wishlist from "../Icons/Wishlist";
 import PdpReviews from "../Components/PdpReviews";
 import useCart from "../Hooks/useCart";
+import useWishlist from "../Hooks/useWishlist";
+import { useSelector, useDispatch } from "react-redux";
+import { increaseQuantity, decreaseQuantity } from "../Store/ProductSlice";
 
 const Pdp = () => {
   const [productData, setProductData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [mainImage, setMainImage] = useState(null);
-
-  const { isProductInCart, handleCart } = useCart(productData);
+  const [currentItemQuantity, setCurrentItemQuantity] = useState(1);
+  const { isProductInWishlist, handleWishlist } = useWishlist(productData);
+  const { isProductInCart, handleCart, decQuantity, incQuantity } =
+    useCart(productData);
+  const cartData = useSelector((store) => store.product.cart);
+  let idx = productData?.id;
+  const quantity = cartData[idx]?.quantity;
 
   const { id } = useParams();
 
@@ -179,11 +187,26 @@ const Pdp = () => {
                   </p>
 
                   <div className="flex h-11 w-32 items-center justify-between rounded-lg border border-gray-300 bg-white px-3">
-                    <button className="text-xl text-gray-500">−</button>
+                    <button
+                      onClick={() => {
+                        if (currentItemQuantity == 1) return;
+                        setCurrentItemQuantity(currentItemQuantity - 1);
+                      }}
+                      className="text-xl text-gray-500"
+                    >
+                      −
+                    </button>
                     <span className="text-sm font-semibold text-gray-900">
-                      1
+                      {quantity ? quantity : 1}
                     </span>
-                    <button className="text-xl text-gray-500">+</button>
+                    <button
+                      onClick={() => {
+                        setCurrentItemQuantity(currentItemQuantity + 1);
+                      }}
+                      className="text-xl text-gray-500"
+                    >
+                      +
+                    </button>
                   </div>
                 </div>
 
@@ -194,12 +217,20 @@ const Pdp = () => {
                     className="flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 py-4 text-sm font-semibold text-white transition hover:bg-indigo-600"
                   >
                     <Cart />
-                    {isProductInCart ? "Remove From Cart" : "Add to Cart"}
+                    {isProductInCart ? "Remove from Cart" : "Add to Cart"}
                   </button>
 
-                  <button className="flex items-center justify-center gap-2 rounded-xl bg-red-500 px-5 py-4 text-sm font-semibold text-white transition hover:bg-pink-600">
-                    <Wishlist />
-                    Add to Wishlist
+                  <button
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      handleWishlist();
+                    }}
+                    className={`flex items-center justify-center gap-2 rounded-xl ${isProductInWishlist ? "bg-red-500" : "bg-black"} px-5 py-4 text-sm font-semibold text-white transition `}
+                  >
+                    <Wishlist fill={isProductInWishlist ? "black" : "red"} />
+                    {isProductInWishlist
+                      ? "Remove from Wishlist"
+                      : "Add to Wishlist"}
                   </button>
                 </div>
 

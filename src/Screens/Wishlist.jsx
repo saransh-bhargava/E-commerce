@@ -1,20 +1,39 @@
 import React from "react";
 import Navbar from "../Components/Navbar";
 import { useSelector } from "react-redux";
-import WishListItem from "../Components/WishListItem";
+import ProductCard from "../Components/ProductCard";
+import EmptyState from "../Components/EmptyState";
 
-const WishList = () => {
-  const wishListData = useSelector((store) => store.wishlist.wishlist);
-  const wishListArray = Object.values(wishListData);
-
+const Wishlist = () => {
+  const wishlistData = useSelector((store) => store.product.wishlist);
+  const wishlistArray = Object.values(wishlistData);
   return (
     <div>
       <Navbar />
-      {wishListArray.map(function (wishListObj) {
-        return <WishListItem key = {wishListObj.data.id} wishlistData={wishListObj}></WishListItem>;
-      })}
+      <div>
+        {wishlistArray.length == 0 ? (
+          <EmptyState
+            heading={"Your wishlist is empty!"}
+            subHeading={
+              "Looks like you haven't added anything to your wishlist yet. Explore our collection and find something you'll love."
+            }
+          />
+        ) : (
+          <div className="px-10 py-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {wishlistArray.map(function (productObj) {
+              return (
+                <ProductCard
+                  key={productObj.id}
+                  screen={"wishlist"}
+                  data={productObj}
+                />
+              );
+            })}
+          </div>
+        )}
+      </div>
     </div>
   );
 };
 
-export default WishList;
+export default Wishlist;

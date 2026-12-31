@@ -5,6 +5,5 @@ import wishlistReducer from './WishListSlice.js'
 export const store = configureStore({
   reducer: {
     product : productReducer,
-    wishlist : wishlistReducer,
   }
 })
