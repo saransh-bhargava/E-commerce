@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useContext } from "react";
+import React, { useState, useRef, useContext } from "react";
 import Image1 from "../Assets/Image1.webp";
 import Image2 from "../Assets/Image2.webp";
 import Image3 from "../Assets/Image3.webp";
@@ -18,7 +18,6 @@ let imagesArray = [
 const Carousel = () => {
   const [index, setIndex] = useState(0);
   const { isLightTheme } = useContext(ThemeContext);
-
   const timerId = useRef(null);
 
   const handleRightButton = () => {
@@ -50,11 +49,10 @@ const Carousel = () => {
 
   function startInterval() {
     if (timerId.current) {
-      // console.log("old Timer removed", timerId.current);
       clearInterval(timerId.current);
     }
-    // console.log("Timer start");
-    timerId.current = setInterval(function () {
+
+    timerId.current = setInterval((idx) => {
       setIndex((preIndex) => {
         if (preIndex == imagesArray.length - 1) {
           return 0;
@@ -65,9 +63,7 @@ const Carousel = () => {
     }, 3000);
   }
 
-  useEffect(() => {
-    startInterval();
-  }, []);
+  
 
   return (
     <div className="w-screen h-[50vh] relative overflow-hidden">

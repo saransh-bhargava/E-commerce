@@ -8,42 +8,18 @@ import PdpReviews from "../Components/PdpReviews";
 import useCart from "../Hooks/useCart";
 import useWishlist from "../Hooks/useWishlist";
 import { useSelector, useDispatch } from "react-redux";
-import { increaseQuantity, decreaseQuantity } from "../Store/ProductSlice";
+import useGetProduct from "../Hooks/useGetProduct";
+import PdpCarousel from "../Components/PdpCarousel";
 
 const Pdp = () => {
-  const [productData, setProductData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [mainImage, setMainImage] = useState(null);
   const [currentItemQuantity, setCurrentItemQuantity] = useState(1);
-  const { isProductInWishlist, handleWishlist } = useWishlist(productData);
-  const { isProductInCart, handleCart, decQuantity, incQuantity } =
-    useCart(productData);
-  const cartData = useSelector((store) => store.product.cart);
-  let idx = productData?.id;
-  const quantity = cartData[idx]?.quantity;
-
   const { id } = useParams();
+  const { productData, loading } = useGetProduct(id);
+  const { isProductInWishlist, handleWishlist } = useWishlist(productData);
+  const { isProductInCart, handleCart } = useCart(productData);
 
-  async function getData() {
-    try {
-      setLoading(true);
-      let apiData = await fetch(getApi(id));
-      let data = await apiData.json();
-      setProductData(data);
-      setMainImage(data?.thumbnail);
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(
-    function () {
-      getData();
-    },
-    [id],
-  );
+  const cartData = useSelector((store) => store.product.cart);
+  const quantity = cartData[productData?.id]?.quantity;
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -65,41 +41,11 @@ const Pdp = () => {
               </span>
             </div>
 
+            <PdpCarousel productData={productData} />
+
             {/* Product Main Section */}
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
               {/* LEFT - Product Image */}
-              <div className="space-y-4">
-                <div className="relative flex h-[350px] items-center justify-center overflow-hidden rounded-2xl bg-white p-8 sm:h-[500px]">
-                  <span className="absolute left-5 top-5 rounded-lg bg-red-500 px-3 py-1.5 text-sm font-bold text-white">
-                    {Math.round(productData?.discountPercentage)}% OFF
-                  </span>
-
-                  <img
-                    src={mainImage}
-                    alt={productData?.title}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-
-                {/* Thumbnail Images */}
-                <div className="grid grid-cols-4 gap-3">
-                  {productData?.images?.slice(0, 4).map((image, index) => (
-                    <div
-                      onClick={() => {
-                        setMainImage(image);
-                      }}
-                      key={index}
-                      className="flex h-24 cursor-pointer items-center justify-center rounded-xl border border-gray-200 bg-white p-3 transition hover:border-indigo-500"
-                    >
-                      <img
-                        src={image}
-                        alt={`${productData?.title} ${index + 1}`}
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
 
               {/* RIGHT - Product Information */}
               <div className="flex flex-col">
@@ -320,9 +266,5 @@ const Pdp = () => {
     </div>
   );
 };
-
-function getApi(id) {
-  return `https://dummyjson.com/products/${id}`;
-}
 
 export default Pdp;
