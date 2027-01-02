@@ -21,6 +21,8 @@ const Pdp = () => {
   const cartData = useSelector((store) => store.product.cart);
   const quantity = cartData[productData?.id]?.quantity;
 
+  
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />

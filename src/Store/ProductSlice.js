@@ -3,6 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 let initialState = {
   cart: {},
   wishlist: {},
+  products: {},
 };
 
 // {id : {data : {} , qunatity : 2 }, id : {data : {} , qunatity : 2 }}
@@ -43,10 +44,14 @@ export const productSlice = createSlice({
       let id = action.payload
       delete state.wishlist[id];
     }),
+    addProductById : ((state,action) => {
+      let productData = action.payload;
+      state.products[productData.id] = productData;
+    })
   },
 });
 
-export const { addToCart, removeFromCart, decreaseQuantity, increaseQuantity, addToWishlist, removeFromWishlist } =
+export const { addToCart, removeFromCart, decreaseQuantity, increaseQuantity, addToWishlist, removeFromWishlist ,addProductById } =
   productSlice.actions;
 
 export default productSlice.reducer;

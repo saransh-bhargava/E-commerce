@@ -1,29 +1,12 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useContext } from "react";
 import ProductCard from "./ProductCard";
 import ProductGridSkeleton from "../SkeletonUI/ProductGridSkeleton";
 import { ThemeContext } from "../ThemeContext/Theme";
+import useGetPLP from "../Hooks/useGetPLP";
 
 const ProductGrid = ({ slug }) => {
-  const [productData, setProductData] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const {productData, loading} = useGetPLP(slug)
   const { isLightTheme } = useContext(ThemeContext);
-
-  async function getData() {
-    try {
-      setLoading(true);
-      let apiData = await fetch(getApi(slug));
-      let data = await apiData.json();
-      setProductData(data.products);
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(function () {
-    getData();
-  }, []);
 
   if (loading) {
     return <ProductGridSkeleton />;
@@ -69,12 +52,6 @@ const ProductGrid = ({ slug }) => {
   );
 };
 
-function getApi(slug) {
-  if (slug) {
-    return `https://dummyjson.com/products/category/${slug}`;
-  } else {
-    return `https://dummyjson.com/products`;
-  }
-}
+
 
 export default ProductGrid;
