@@ -44,14 +44,20 @@ export const productSlice = createSlice({
       let id = action.payload
       delete state.wishlist[id];
     }),
-    addProductById : ((state,action) => {
+    addProductById: ((state, action) => {
       let productData = action.payload;
       state.products[productData.id] = productData;
+    }),
+    addProductArrayById: ((state, action) => {
+      let productData = action.payload;
+      productData.forEach(function (productData) {
+        state.products[productData.id] = productData;
+      })
     })
   },
 });
 
-export const { addToCart, removeFromCart, decreaseQuantity, increaseQuantity, addToWishlist, removeFromWishlist ,addProductById } =
+export const { addToCart, removeFromCart, decreaseQuantity, increaseQuantity, addToWishlist, removeFromWishlist, addProductById } =
   productSlice.actions;
 
 export default productSlice.reducer;
